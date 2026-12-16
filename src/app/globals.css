@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f0f7ff;
+  --text-primary: #0a2540;
+  --brand-blue: #1d4ed8;
+  --accent-sky: #0284c7;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+.font-sans {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.light-blue-canvas {
+  background: linear-gradient(
+    180deg,
+    #e6f1ff 0%,
+    #f3f8ff 24%,
+    #e8f3ff 52%,
+    #f4f9ff 78%,
+    #e4f0ff 100%
+  );
+}
+
+.hero-blue-gradient {
+  background: radial-gradient(
+      circle at 12% 18%,
+      rgba(56, 189, 248, 0.28),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 86% 24%,
+      rgba(37, 99, 235, 0.22),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #dcebff 0%, #eef6ff 48%, #e0eeff 100%);
+}
+
+.section-blue-tint {
+  background: linear-gradient(
+    135deg,
+    rgba(219, 234, 254, 0.72) 0%,
+    rgba(240, 249, 255, 0.88) 50%,
+    rgba(224, 242, 254, 0.75) 100%
+  );
+}
+
+.section-blue-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(239, 246, 255, 0.9) 0%,
+    rgba(219, 234, 254, 0.65) 100%
+  );
+}
+
+.tech-grid-blue {
+  background-size: 32px 32px;
+  background-image:
+    radial-gradient(circle, rgba(29, 78, 216, 0.16) 1.1px, transparent 1.1px),
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
